@@ -308,8 +308,7 @@
 
   <!-- Hidden HTML5 Audio Player for your custom MP3 -->
   <audio id="birthday-audio" preload="auto" loop playsinline>
-    <source src="https://drive.usercontent.google.com/download?id=1-0jDlNDKi9P_5sjkzXi5RNcSsNg-BHhD&export=download&confirm=t" type="audio/mpeg" />
-    <source src="https://drive.google.com/uc?export=open&id=1-0jDlNDKi9P_5sjkzXi5RNcSsNg-BHhD" type="audio/mpeg" />
+    <source src="./December-Celebrants-2026-Special_SpiritMix.mp3" type="audio/mpeg" />
   </audio>
 
   <!-- Confetti Canvas -->
@@ -1139,6 +1138,10 @@
 
       function playAudio() {
         if (!audio) return;
+        if (audio.readyState < 1) {
+          updateMusicButton('Loading Music');
+          return;
+        }
         seekToStart();
         audio.play()
           .then(() => {
@@ -1154,6 +1157,15 @@
             isPlaying = false;
             updateMusicButton('Tap to Play');
           });
+      }
+
+      audio.addEventListener('loadedmetadata', () => {
+        seekToStart();
+        playAudio();
+      }, { once: true });
+
+      if (audio.readyState >= 1) {
+        playAudio();
       }
 
       function toggleMusic() {
