@@ -1190,6 +1190,13 @@
         }
       }
 
+      let hasStartedFromInteraction = false;
+      document.addEventListener('pointerdown', () => {
+        if (hasStartedFromInteraction) return;
+        hasStartedFromInteraction = true;
+        if (!isPlaying) playAudio();
+      }, { once: true });
+
       function openEnvelope() {
         // Trigger play directly inside the tap gesture so browsers allow it
         playAudio();
